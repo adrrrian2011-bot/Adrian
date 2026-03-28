@@ -1,11 +1,11 @@
 import random
 import time
 
-
-class Enemy:
+class Entity:
     def __init__(self, name, hp, damage):
         self.name = name
         self.hp = hp
+        self.max_hp = hp
         self.damage = damage
 
     def take_damage(self, taken_damage):
@@ -18,6 +18,12 @@ class Enemy:
         print(f"{self.name} атакував {target.name}...")
         target.take_damage(self.damage)
 
+class Enemy(Entity)
+    def __init__(self, name, hp, damage):
+        self.name = name
+        self.hp = hp
+        self.damage = damage
+        super().__init__(name, hp, damage)
     def drop_item(self):
         chance = random.randint(0, 100)
         item_counter = 0
@@ -50,7 +56,7 @@ class Enemy:
             print("На жаль, вам нічого не випало!Успіхів в боях!")
 
 
-class Player:
+class Player(Entity)
     def __init__(self, name, player_class, maxhp, damage):
         self.name = name
         self.player_class = player_class
@@ -61,17 +67,6 @@ class Player:
         self.hp = maxhp
         self.damage = damage
         self.accessories = None
-
-    def take_damage(self, taken_damage):
-        self.hp -= taken_damage
-        if self.hp < 0:
-            self.hp = 0
-        print(f"{self.name} отримав {taken_damage} шкоди. Залишилось {self.hp} життя!")
-
-    def attack(self, target):
-        print(f"{self.name} атакував {target.name}...")
-        target.take_damage(self.damage)
-
     def player_info(self):
         print(f"-----{self.name}-----\n"
               f"Клас:{self.player_class}\n"
