@@ -60,6 +60,7 @@ class Player:
         self.max_hp = maxhp
         self.hp = maxhp
         self.damage = damage
+        self.accessories = None
 
     def take_damage(self, taken_damage):
         self.hp -= taken_damage
@@ -94,12 +95,17 @@ class Player:
         self.armor += item.bonus_armor
         print(
             f"Ви екіпіювали {item.name}, ваше ХП збільшилось на {item.bonus_hp}, ваша броня збільшилась на {item.bonus_armor}")
-
+    def equip_accessories(self,item):
+        self.armor = item.bonus_armor
+        self.max_hp += item.bonus_hp
+        self.damage += item.bonus_damage
+        self.accessories = item
     def healing(self, procent):
         heal = (self.max_hp / 100) * procent
         if self.hp + heal > self.max_hp:
             self.hp = self.max_hp
             print(f"Ви повністю відновились!")
+
         else:
             self.hp += heal
             print(f"Ви відновили {heal} ХП!Тепер у вас {self.hp} з {self.max_hp}")
@@ -194,7 +200,28 @@ list_of_armor = [
     Item("Покров астралу", "Маг", 0, 60, 15),
     Item("Ряса архімага", "Маг", 0, 80, 20)
 ]
-
+list_of_accessories = [
+    Item("Мідне кільце", "Звичайний", 5, 2, 1),
+    Item("Старий амулет", "Звичайний", 10, 0, 2),
+    Item("Шкіряний ремінець", "Звичайний", 0, 1, 5),
+    Item("Точильний камінь", "Звичайний", 0, 5, 0),
+    Item("Щаслива монета", "Звичайний", 5, 5, 5),
+    Item("Срібна брошка", "Рідкісний", 20, 0, 10),
+    Item("Кільце вогню", "Рідкісний", 0, 15, 0),
+    Item("Наручі стійкості", "Рідкісний", 15, 2, 12),
+    Item("Медальйон бадьорості", "Рідкісний", 40, 0, 0),
+    Item("Підвіска мисливця", "Рідкісний", 10, 12, 5),
+    Item("Тіньова мітка", "Рідкісний", -5, 18, 2),
+    Item("Обсидіановий знак", "Рідкісний", 25, 0, 15),
+    Item("Серце дракона", "Епічний", 100, 5, 10),
+    Item("Корона короля-духа", "Епічний", 30, 25, 5),
+    Item("Пояс велетня", "Епічний", 50, 10, 20),
+    Item("Кристал безодні", "Епічний", 0, 40, -10),
+    Item("Руна безсмертя", "Епічний", 150, 0, 0),
+    Item("Браслет зоряного світла", "Епічний", 20, 20, 20),
+    Item("Око шторму", "Епічний", 10, 35, 10),
+    Item("Егіда титанів", "Епічний", 60, 0, 50)
+]
 
 def fight_with_enemy():
     enemy = random.choice(list_of_enemy)
@@ -216,7 +243,38 @@ def fight_with_enemy():
             break
         time.sleep(3)
 
+def found_a_treasure():
+    my_chance = random.randint(0,100)
 
+    user_choice = input("Воу! Ви знайшли скарб! Хочете переглянути що там? Можливо там буде МІМІК!/n"
+                        "Відкрити(1) або Втекти(2)")
+
+    if user_choice == 2:
+        print("Ха-Ха, ви втекли від сундука! Боягуз!")
+        return
+
+    if my_chance <= 20:
+        treasure =  random.choice(list_of_accessories)
+        print(f"Вітаю! Тобі випав скарб: {treasure.name}!\n"
+              f"\tБонусна шкода:{treasure.bonus_damage}\n"
+              f"\tБонусна броня:{treasure.bonus_armor}\n"
+              f"\tБонусне ХП:{treasure.bonus_hp}\n"
+              f"Екіпіювати(1) чи Викинути(Будь яка кнопка)?")
+        user_answer = input()
+        if user_answer == "1":
+            my_hero.equip_accessories(treasure)
+        if user_answer == "1":
+            pass
+        else:
+            pass
+    elif my_chance <= 40:
+        pass
+    elif my_chance <= 60:
+        pass
+    elif my_chance <= 80:
+        pass
+    else:
+        pass
 print("Вітаємо вас в світі Неверленд! \nДавайте створимо для вас ваш аватар!")
 player_name = input("Введіть ім'я вашого аватара:")
 print(f"Чудовий вибір, {player_name}")
@@ -246,5 +304,5 @@ while my_hero.hp > 0:
     elif situation == "Відпочинок":
         my_hero.healing(random.randint(20, 80))
     elif situation == "Скарб":
-        print("Скарб")
+        found_a_treasure()
     input("Для наступного кроку натисніть Ентер!")
