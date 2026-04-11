@@ -12,11 +12,12 @@ class Entity:
         self.hp -= taken_damage
         if self.hp < 0:
             self.hp = 0
-        print(f"{self.name} отримав {taken_damage} шкоди. Залишилось {self.hp} життя!")
+        return (f"{self.name} отримав {taken_damage} шкоди. Залишилось {self.hp} життя!")
 
     def attack(self, target):
-        print(f"{self.name} атакував {target.name}...")
         target.take_damage(self.damage)
+        return (f"{self.name} атакував {target.name}...")
+
 
 class Enemy(Entity)
     def __init__(self, name, hp, damage):
@@ -24,7 +25,7 @@ class Enemy(Entity)
         self.hp = hp
         self.damage = damage
         super().__init__(name, hp, damage)
-    def drop_item(self):
+    def drop_item(self, my_hero):
         chance = random.randint(0, 100)
         item_counter = 0
         if chance < 5:
@@ -218,7 +219,7 @@ list_of_accessories = [
     Item("Егіда титанів", "Епічний", 60, 0, 50)
 ]
 
-def fight_with_enemy():
+def fight_with_enemy(my_hero):
     enemy = random.choice(list_of_enemy)
 
     print(f"УВАГА! На вас напав {enemy.name}")
@@ -238,7 +239,7 @@ def fight_with_enemy():
             break
         time.sleep(3)
 
-def found_a_treasure():
+def found_a_treasure(my_hero):
     my_chance = random.randint(0,100)
 
     user_choice = input("Воу! Ви знайшли скарб! Хочете переглянути що там? Можливо там буде МІМІК!/n"
@@ -270,34 +271,3 @@ def found_a_treasure():
         pass
     else:
         pass
-print("Вітаємо вас в світі Неверленд! \nДавайте створимо для вас ваш аватар!")
-player_name = input("Введіть ім'я вашого аватара:")
-print(f"Чудовий вибір, {player_name}")
-
-# Створення персонажа
-my_hero = None
-while my_hero is None:
-    player_class = input("Оберіть ваш клас. Введіть цифру, щоб підтвердити вибір:\n"
-                         "1) Воїн(100 хп, 10 шкоди)\n"
-                         "2) Захисник(200 хп, 5 шкоди)\n"
-                         "3) Маг(80 хп, 15 шкоди)\n")
-
-    if player_class == "1":
-        my_hero = Player(player_name, "Воїн", 100, 10)
-    elif player_class == "2":
-        my_hero = Player(player_name, "Захисник", 200, 5)
-    elif player_class == "3":
-        my_hero = Player(player_name, "Маг", 80, 15)
-    else:
-        print("Будь ласка, зробіть правильний вибір")
-
-situation_list = ["Ворог", "Відпочинок", "Скарб"]
-while my_hero.hp > 0:
-    situation = random.choice(situation_list)
-    if situation == "Ворог":
-        fight_with_enemy()
-    elif situation == "Відпочинок":
-        my_hero.healing(random.randint(20, 80))
-    elif situation == "Скарб":
-        found_a_treasure()
-    input("Для наступного кроку натисніть Ентер!")
